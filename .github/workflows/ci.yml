@@ -15,8 +15,8 @@
 #
 # TWO TIERS. A pull request and a push to `main` run the PR tier: every job without an `if:`,
 # side by side, each building its own toolchain. The release tier is the jobs whose `if:`
-# names it, and they run only before a release — on the tag, on a `workflow_dispatch`, and
-# nightly — because each of their gates costs minutes a run and a pull request waited on
+# names it, and they run only before a release — on the tag and on a `workflow_dispatch` —
+# because each of their gates costs minutes a run and a pull request waited on
 # all of them. `make gates` holds every gate on the board to exactly one tier, and
 # RELEASE_GATES in mk/gates.mk to the release tier's gates.
 #
@@ -68,11 +68,6 @@ on:
         options: [release, pr]
         default: release
 
-  # And every night on `main`, so a release-only gate that went red says so within a day of
-  # the change that broke it rather than on the day of the tag.
-  schedule:
-    - cron: "17 19 * * *"
-
 permissions:
   contents: read
 
@@ -80,8 +75,8 @@ concurrency:
   # A release must not be cancelled by a later push, so the group carries the ref that started
   # it and in-progress cancellation is off for a tag.
   #
-  # The event is in the group too: the nightly release tier and a push to `main` share a ref,
-  # and without it the next merge would cancel the night's run halfway through.
+  # The event is in the group too: a dispatched release tier and a push to `main` share a ref,
+  # and without it the next merge would cancel the dispatched run halfway through.
   group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
@@ -688,8 +683,7 @@ jobs:
   # THE RELEASE TIER. The gates that each cost several minutes a run and answer a question a
   # pull request rarely changes the answer to — the two compilers agreeing, the desugared
   # corpus, the language server's sessions — run before a release rather than on every push:
-  # on the tag (`release.yml` calls this file with `tier: release`), on a `workflow_dispatch`,
-  # and every night on `main`, so a regression waits a day for its signal and never a release.
+  # on the tag (`release.yml` calls this file with `tier: release`) and on a `workflow_dispatch`.
   #
   # A JOB IS IN THIS TIER BY ITS `if:` AND BY NOTHING ELSE, and that line is spelled exactly
   # one way. `make gates` reads it: a gate in a job with any other condition is in no tier it

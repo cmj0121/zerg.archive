@@ -180,8 +180,8 @@ done
 # CLAUSE 2b — every gate on the board runs in exactly one CI TIER.
 #
 # The board stopped being one serial job: a pull request runs the PR tier, and the gates that
-# cost minutes a run wait for the release tier — the tag, a `workflow_dispatch`, the nightly
-# run. Clause 2 asks only that a step EXISTS, so a gate moved into a job that never runs, or
+# cost minutes a run wait for the release tier — the tag or a `workflow_dispatch`.
+# Clause 2 asks only that a step EXISTS, so a gate moved into a job that never runs, or
 # behind a condition nobody triggers, would still pass it. This asks which tier each step is in.
 #
 # A JOB'S TIER IS ITS `if:`. No job-level `if:` is the PR tier; exactly RELEASE_IF is the
