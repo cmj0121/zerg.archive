@@ -490,7 +490,7 @@ LINUX_GATES ?= build version-check suites test-runner stdlib-test compiler-test 
 
 # THE GATES A PULL REQUEST DOES NOT WAIT FOR. Each costs minutes on a CI runner, and together
 # they held every pull request for most of an hour; they run in ci.yml's release tier instead —
-# on the tag, on a `workflow_dispatch` and nightly on `main` — and `make <gate>` asks any of
+# on the tag and on a `workflow_dispatch` — and `make <gate>` asks any of
 # them locally. A change to what one of them measures is checked with
 # `gh workflow run ci.yml --ref <branch>` before it merges, since its pull request will not.
 #
