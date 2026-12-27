@@ -111,7 +111,7 @@ stashes race and silently erase each other's edits. The parent lints and commits
 ## Gates and measurement
 
 - CI has two tiers. A pull request and a push to `main` run the PR tier; the gates on `RELEASE_GATES` in `mk/gates.mk`
-  run only in the release tier — the tag (`release.yml`), `gh workflow run ci.yml --ref <branch>`, and nightly. A
+  run only in the release tier — the tag (`release.yml`) and `gh workflow run ci.yml --ref <branch>`. A
   change to what a release-only gate measures: run it locally and dispatch the release tier before merging.
 - Never report a gate green from a status you did not read. Run gates one at a time, each printing its own OK/FAIL
   (`make <g> && echo OK || echo FAIL`), and `tee` the output to a file. `make a; echo $?` reports echo's status.
